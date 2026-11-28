@@ -1,0 +1,60 @@
+{
+  "n_observations": 1496,
+  "top_5_hottest_zones": [
+    {
+      "zone": "Susan's Bay & East End",
+      "mean_lst_c": 36.186,
+      "dry_mean_lst_c": 39.12,
+      "mean_uhi_c": 12.626,
+      "mean_heat_risk": 82.788
+    },
+    {
+      "zone": "Kroo Bay & CBD",
+      "mean_lst_c": 35.555,
+      "dry_mean_lst_c": 38.657,
+      "mean_uhi_c": 11.994,
+      "mean_heat_risk": 80.367
+    },
+    {
+      "zone": "Cline Town & Kissy",
+      "mean_lst_c": 35.358,
+      "dry_mean_lst_c": 38.331,
+      "mean_uhi_c": 11.825,
+      "mean_heat_risk": 78.479
+    },
+    {
+      "zone": "Wellington Industrial",
+      "mean_lst_c": 35.326,
+      "dry_mean_lst_c": 38.339,
+      "mean_uhi_c": 11.831,
+      "mean_heat_risk": 76.745
+    },
+    {
+      "zone": "Brookfields & Congo Cross",
+      "mean_lst_c": 34.64,
+      "dry_mean_lst_c": 37.372,
+      "mean_uhi_c": 11.041,
+      "mean_heat_risk": 74.277
+    }
+  ],
+  "coolest_3_zones": [
+    {
+      "zone": "Bonthe Rural Coast",
+      "mean_lst_c": 24.605,
+      "dry_mean_lst_c": 27.46,
+      "mean_ndvi": 0.723
+    },
+    {
+      "zone": "Gola Forest Buffer",
+      "mean_lst_c": 22.548,
+      "dry_mean_lst_c": 25.285,
+      "mean_ndvi": 0.845
+    },
+    {
+      "zone": "Peninsula Forest Reserve",
+      "mean_lst_c": 21.926,
+      "dry_mean_lst_c": 24.832,
+      "mean_ndvi": 0.809
+    }
+  ]
+}

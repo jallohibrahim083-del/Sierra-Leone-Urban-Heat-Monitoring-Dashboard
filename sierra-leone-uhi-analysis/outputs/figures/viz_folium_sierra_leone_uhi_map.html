@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_180facc9e347a723cdfc663c8e38aefb {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_180facc9e347a723cdfc663c8e38aefb" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_180facc9e347a723cdfc663c8e38aefb = L.map(
+                "map_180facc9e347a723cdfc663c8e38aefb",
+                {
+                    center: [8.47, -12.25],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_551e279f84b559afd4ca32636d8ee389 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_551e279f84b559afd4ca32636d8ee389.addTo(map_180facc9e347a723cdfc663c8e38aefb);
+        
+    
+            var choropleth_9245ce85df31e64395c3ce2f67c0a5ca = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_ef922c41c532d1c6a0f67413efb67c8f_styler(feature) {
+            switch(feature.id) {
+                case "0": case "1": case "5": case "6": case "7": case "9": 
+                    return {"color": "black", "fillColor": "#bd0026", "fillOpacity": 0.45, "opacity": 0.7, "weight": 1};
+                case "2": case "4": 
+                    return {"color": "black", "fillColor": "#fed976", "fillOpacity": 0.45, "opacity": 0.7, "weight": 1};
+                case "3": 
+                    return {"color": "black", "fillColor": "#ffffb2", "fillOpacity": 0.45, "opacity": 0.7, "weight": 1};
+                default:
+                    return {"color": "black", "fillColor": "#feb24c", "fillOpacity": 0.45, "opacity": 0.7, "weight": 1};
+            }
+        }
+
+        function geo_json_ef922c41c532d1c6a0f67413efb67c8f_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_ef922c41c532d1c6a0f67413efb67c8f = L.geoJson(null, {
+                onEachFeature: geo_json_ef922c41c532d1c6a0f67413efb67c8f_onEachFeature,
+            
+                style: geo_json_ef922c41c532d1c6a0f67413efb67c8f_styler,
+            ...{
+}
+        });
+
+        function geo_json_ef922c41c532d1c6a0f67413efb67c8f_add (data) {
+            geo_json_ef922c41c532d1c6a0f67413efb67c8f
+                .addData(data);
+        }
+            geo_json_ef922c41c532d1c6a0f67413efb67c8f_add({"features": [{"geometry": {"coordinates": [[[-11.394365457444687, 8.3489658909707], [-11.600199912126538, 7.062500549209139], [-11.626725327201981, 6.992241775733993], [-11.70549676898223, 7.018498922994077], [-12.382665751050238, 8.207825594948005], [-12.32766102607065, 8.279770677870184], [-11.559718148905926, 8.535474000310066], [-11.394365457444687, 8.3489658909707]]], "type": "Polygon"}, "id": "0", "properties": {"district": "Bo", "dry_lst_c": 36.794, "lat": 7.964, "lon": -11.738, "mean_heat_risk": 69.123, "mean_lst_c": 33.933, "mean_ndvi": 0.255, "mean_pop_km2": 11928.693, "mean_uhi_c": 10.373}, "type": "Feature"}, {"geometry": {"coordinates": [[[-12.490727181650083, 9.28806307320301], [-11.37260377408183, 9.365890688578991], [-11.559718148905926, 8.535474000310066], [-12.32766102607065, 8.279770677870184], [-12.490727181650083, 9.28806307320301]]], "type": "Polygon"}, "id": "1", "properties": {"district": "Bombali", "dry_lst_c": 37.053, "lat": 8.886, "lon": -12.045, "mean_heat_risk": 69.291, "mean_lst_c": 34.117, "mean_ndvi": 0.23, "mean_pop_km2": 9807.202, "mean_uhi_c": 10.557}, "type": "Feature"}, {"geometry": {"coordinates": [[[-12.518082112738973, 8.176626190678572], [-12.382665751050238, 8.207825594948005], [-11.70549676898223, 7.018498922994077], [-12.55, 7.3], [-12.925423598192932, 7.863135397289398], [-12.518082112738973, 8.176626190678572]]], "type": "Polygon"}, "id": "2", "properties": {"district": "Bonthe", "dry_lst_c": 27.46, "lat": 7.529, "lon": -12.502, "mean_heat_risk": 21.404, "mean_lst_c": 24.605, "mean_ndvi": 0.723, "mean_pop_km2": 223.002, "mean_uhi_c": 1.08}, "type": "Feature"}, {"geometry": {"coordinates": [[[-11.600199912126538, 7.062500549209139], [-10.727817282468543, 8.160631315489159], [-10.409953047074566, 8.182971171390342], [-10.65, 7.6], [-11.5, 6.95], [-11.626725327201981, 6.992241775733993], [-11.600199912126538, 7.062500549209139]]], "type": "Polygon"}, "id": "3", "properties": {"district": "Kailahun", "dry_lst_c": 25.285, "lat": 7.648, "lon": -10.901, "mean_heat_risk": 11.436, "mean_lst_c": 22.548, "mean_ndvi": 0.845, "mean_pop_km2": 65.868, "mean_uhi_c": -1.042}, "type": "Feature"}, {"geometry": {"coordinates": [[[-11.37260377408183, 9.365890688578991], [-12.490727181650083, 9.28806307320301], [-12.908406899109792, 9.578142062314539], [-12.9, 9.6], [-12.2, 9.98], [-11.2, 9.9], [-11.037355904211395, 9.710248554913296], [-11.37260377408183, 9.365890688578991]]], "type": "Polygon"}, "id": "4", "properties": {"district": "Karene", "dry_lst_c": 27.914, "lat": 9.748, "lon": -12.105, "mean_heat_risk": 14.855, "mean_lst_c": 25.078, "mean_ndvi": 0.681, "mean_pop_km2": 45.525, "mean_uhi_c": 1.518}, "type": "Feature"}, {"geometry": {"coordinates": [[[-11.394365457444687, 8.3489658909707], [-10.727817282468543, 8.160631315489159], [-11.600199912126538, 7.062500549209139], [-11.394365457444687, 8.3489658909707]]], "type": "Polygon"}, "id": "5", "properties": {"district": "Kenema", "dry_lst_c": 35.548, "lat": 7.876, "lon": -11.188, "mean_heat_risk": 64.821, "mean_lst_c": 32.564, "mean_ndvi": 0.289, "mean_pop_km2": 10460.324, "mean_uhi_c": 9.004}, "type": "Feature"}, {"geometry": {"coordinates": [[[-10.727817282468543, 8.160631315489159], [-11.394365457444687, 8.3489658909707], [-11.559718148905926, 8.535474000310066], [-11.37260377408183, 9.365890688578991], [-11.037355904211395, 9.710248554913296], [-10.6, 9.2], [-10.3, 8.45], [-10.409953047074566, 8.182971171390342], [-10.727817282468543, 8.160631315489159]]], "type": "Polygon"}, "id": "6", "properties": {"district": "Kono", "dry_lst_c": 35.252, "lat": 8.644, "lon": -10.971, "mean_heat_risk": 65.232, "mean_lst_c": 32.38, "mean_ndvi": 0.24, "mean_pop_km2": 9034.152, "mean_uhi_c": 8.817}, "type": "Feature"}, {"geometry": {"coordinates": [[[-13.175512228661232, 8.87006168352814], [-13.15, 8.95], [-12.908406899109792, 9.578142062314539], [-12.490727181650083, 9.28806307320301], [-12.32766102607065, 8.279770677870184], [-12.382665751050238, 8.207825594948005], [-12.518082112738973, 8.176626190678572], [-12.963379242304658, 8.561895520915549], [-13.175512228661232, 8.87006168352814]]], "type": "Polygon"}, "id": "7", "properties": {"district": "Port Loko", "dry_lst_c": 35.557, "lat": 8.766, "lon": -12.787, "mean_heat_risk": 61.179, "mean_lst_c": 32.683, "mean_ndvi": 0.351, "mean_pop_km2": 6958.208, "mean_uhi_c": 9.018}, "type": "Feature"}, {"geometry": {"coordinates": [[[-12.963379242304658, 8.561895520915549], [-12.518082112738973, 8.176626190678572], [-12.925423598192932, 7.863135397289398], [-13.05, 8.05], [-13.23788940809969, 8.373169781931464], [-12.963379242304658, 8.561895520915549]]], "type": "Polygon"}, "id": "8", "properties": {"district": "Western Area Rural", "dry_lst_c": 30.52, "lat": 8.358, "lon": -13.14, "mean_heat_risk": 39.847, "mean_lst_c": 27.584, "mean_ndvi": 0.577, "mean_pop_km2": 5334.26, "mean_uhi_c": 4.041}, "type": "Feature"}, {"geometry": {"coordinates": [[[-12.963379242304658, 8.561895520915549], [-13.23788940809969, 8.373169781931464], [-13.3, 8.48], [-13.175512228661232, 8.87006168352814], [-12.963379242304658, 8.561895520915549]]], "type": "Polygon"}, "id": "9", "properties": {"district": "Western Area Urban", "dry_lst_c": 37.146, "lat": 8.47, "lon": -13.217, "mean_heat_risk": 72.896, "mean_lst_c": 34.194, "mean_ndvi": 0.242, "mean_pop_km2": 23564.812, "mean_uhi_c": 10.632}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_ef922c41c532d1c6a0f67413efb67c8f.addTo(choropleth_9245ce85df31e64395c3ce2f67c0a5ca);
+        
+    
+    var color_map_9b0bc9b077573ecb63ede60f9cea7161 = {};
+
+    
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.color = d3.scale.threshold()
+              .domain([25.285, 25.308769539078156, 25.332539078156312, 25.35630861723447, 25.380078156312624, 25.40384769539078, 25.427617234468936, 25.451386773547096, 25.475156312625252, 25.498925851703408, 25.522695390781564, 25.54646492985972, 25.570234468937876, 25.594004008016032, 25.61777354709419, 25.641543086172344, 25.6653126252505, 25.689082164328656, 25.712851703406812, 25.73662124248497, 25.760390781563128, 25.784160320641284, 25.80792985971944, 25.831699398797596, 25.855468937875752, 25.87923847695391, 25.903008016032064, 25.92677755511022, 25.950547094188376, 25.974316633266533, 25.99808617234469, 26.021855711422845, 26.045625250501, 26.069394789579157, 26.093164328657316, 26.116933867735472, 26.14070340681363, 26.164472945891784, 26.18824248496994, 26.212012024048096, 26.235781563126253, 26.25955110220441, 26.283320641282565, 26.30709018036072, 26.330859719438877, 26.354629258517033, 26.37839879759519, 26.40216833667335, 26.425937875751504, 26.44970741482966, 26.473476953907817, 26.497246492985973, 26.52101603206413, 26.544785571142285, 26.56855511022044, 26.592324649298597, 26.616094188376753, 26.63986372745491, 26.663633266533065, 26.68740280561122, 26.71117234468938, 26.734941883767537, 26.758711422845693, 26.78248096192385, 26.806250501002005, 26.83002004008016, 26.853789579158317, 26.877559118236473, 26.90132865731463, 26.925098196392785, 26.94886773547094, 26.972637274549097, 26.996406813627253, 27.020176352705413, 27.04394589178357, 27.067715430861725, 27.09148496993988, 27.115254509018037, 27.139024048096193, 27.16279358717435, 27.186563126252505, 27.21033266533066, 27.234102204408817, 27.257871743486973, 27.28164128256513, 27.305410821643285, 27.329180360721445, 27.3529498997996, 27.376719438877757, 27.400488977955913, 27.42425851703407, 27.448028056112225, 27.47179759519038, 27.495567134268537, 27.519336673346693, 27.54310621242485, 27.566875751503005, 27.59064529058116, 27.614414829659317, 27.638184368737477, 27.661953907815633, 27.68572344689379, 27.709492985971945, 27.7332625250501, 27.757032064128257, 27.780801603206413, 27.80457114228457, 27.828340681362725, 27.85211022044088, 27.875879759519037, 27.899649298597193, 27.92341883767535, 27.94718837675351, 27.970957915831665, 27.99472745490982, 28.018496993987977, 28.042266533066133, 28.06603607214429, 28.089805611222445, 28.1135751503006, 28.137344689378757, 28.161114228456913, 28.18488376753507, 28.208653306613225, 28.23242284569138, 28.25619238476954, 28.279961923847697, 28.303731462925853, 28.32750100200401, 28.351270541082165, 28.37504008016032, 28.398809619238477, 28.422579158316633, 28.44634869739479, 28.470118236472945, 28.4938877755511, 28.517657314629258, 28.541426853707414, 28.565196392785573, 28.58896593186373, 28.612735470941885, 28.63650501002004, 28.660274549098197, 28.684044088176353, 28.70781362725451, 28.731583166332666, 28.75535270541082, 28.779122244488978, 28.802891783567134, 28.82666132264529, 28.850430861723446, 28.874200400801605, 28.897969939879758, 28.921739478957917, 28.945509018036073, 28.96927855711423, 28.993048096192386, 29.01681763527054, 29.040587174348698, 29.064356713426854, 29.08812625250501, 29.111895791583166, 29.135665330661322, 29.159434869739478, 29.183204408817637, 29.20697394789579, 29.23074348697395, 29.254513026052106, 29.27828256513026, 29.302052104208418, 29.325821643286574, 29.34959118236473, 29.373360721442886, 29.397130260521042, 29.420899799599198, 29.444669338677354, 29.46843887775551, 29.49220841683367, 29.515977955911826, 29.53974749498998, 29.563517034068138, 29.587286573146294, 29.61105611222445, 29.634825651302606, 29.658595190380762, 29.682364729458918, 29.706134268537074, 29.72990380761523, 29.753673346693386, 29.777442885771542, 29.8012124248497, 29.824981963927854, 29.848751503006014, 29.87252104208417, 29.896290581162326, 29.920060120240482, 29.943829659318638, 29.967599198396794, 29.99136873747495, 30.015138276553106, 30.038907815631262, 30.062677354709418, 30.086446893787574, 30.110216432865734, 30.133985971943886, 30.157755511022046, 30.1815250501002, 30.205294589178358, 30.229064128256514, 30.25283366733467, 30.276603206412826, 30.300372745490982, 30.324142284569138, 30.347911823647294, 30.371681362725454, 30.395450901803606, 30.419220440881766, 30.44298997995992, 30.466759519038078, 30.490529058116234, 30.51429859719439, 30.538068136272546, 30.561837675350702, 30.585607214428858, 30.609376753507014, 30.63314629258517, 30.656915831663326, 30.680685370741482, 30.70445490981964, 30.728224448897798, 30.75199398797595, 30.77576352705411, 30.799533066132263, 30.823302605210422, 30.84707214428858, 30.870841683366734, 30.89461122244489, 30.918380761523046, 30.942150300601202, 30.96591983967936, 30.989689378757515, 31.01345891783567, 31.03722845691383, 31.060997995991983, 31.084767535070142, 31.1085370741483, 31.132306613226454, 31.15607615230461, 31.179845691382766, 31.203615230460922, 31.22738476953908, 31.251154308617235, 31.27492384769539, 31.298693386773547, 31.322462925851703, 31.346232464929862, 31.370002004008015, 31.393771543086174, 31.41754108216433, 31.441310621242486, 31.465080160320642, 31.4888496993988, 31.512619238476955, 31.53638877755511, 31.560158316633267, 31.583927855711423, 31.60769739478958, 31.631466933867735, 31.65523647294589, 31.679006012024047, 31.702775551102206, 31.72654509018036, 31.75031462925852, 31.774084168336675, 31.79785370741483, 31.821623246492987, 31.845392785571143, 31.8691623246493, 31.892931863727455, 31.91670140280561, 31.940470941883767, 31.964240480961926, 31.98801002004008, 32.01177955911824, 32.03554909819639, 32.05931863727455, 32.0830881763527, 32.10685771543086, 32.13062725450902, 32.154396793587175, 32.17816633266533, 32.20193587174349, 32.22570541082165, 32.2494749498998, 32.27324448897796, 32.29701402805611, 32.32078356713427, 32.34455310621242, 32.36832264529058, 32.392092184368735, 32.415861723446895, 32.43963126252505, 32.46340080160321, 32.48717034068136, 32.51093987975952, 32.53470941883768, 32.55847895791583, 32.58224849699399, 32.60601803607214, 32.6297875751503, 32.653557114228455, 32.677326653306615, 32.70109619238477, 32.72486573146293, 32.74863527054109, 32.77240480961924, 32.79617434869739, 32.81994388777555, 32.84371342685371, 32.86748296593186, 32.89125250501002, 32.915022044088175, 32.938791583166335, 32.96256112224449, 32.98633066132265, 33.0101002004008, 33.03386973947896, 33.05763927855711, 33.08140881763527, 33.105178356713424, 33.12894789579158, 33.15271743486974, 33.176486973947895, 33.200256513026055, 33.22402605210421, 33.24779559118237, 33.27156513026052, 33.29533466933868, 33.31910420841683, 33.34287374749499, 33.36664328657315, 33.3904128256513, 33.414182364729456, 33.437951903807615, 33.461721442885775, 33.48549098196393, 33.50926052104208, 33.53303006012024, 33.5567995991984, 33.58056913827655, 33.60433867735471, 33.628108216432864, 33.65187775551102, 33.675647294589176, 33.699416833667335, 33.723186372745495, 33.74695591182365, 33.77072545090181, 33.79449498997996, 33.81826452905812, 33.84203406813627, 33.86580360721443, 33.889573146292584, 33.91334268537074, 33.937112224448896, 33.960881763527055, 33.984651302605215, 34.00842084168337, 34.03219038076152, 34.05595991983968, 34.07972945891784, 34.10349899799599, 34.12726853707415, 34.151038076152304, 34.17480761523046, 34.198577154308616, 34.222346693386775, 34.24611623246493, 34.26988577154309, 34.29365531062125, 34.3174248496994, 34.34119438877755, 34.36496392785571, 34.38873346693387, 34.412503006012024, 34.43627254509018, 34.460042084168336, 34.483811623246496, 34.50758116232465, 34.53135070140281, 34.55512024048096, 34.57888977955912, 34.60265931863728, 34.62642885771543, 34.650198396793584, 34.673967935871744, 34.6977374749499, 34.721507014028056, 34.74527655310621, 34.76904609218437, 34.79281563126253, 34.81658517034068, 34.84035470941884, 34.86412424849699, 34.88789378757515, 34.911663326653304, 34.935432865731464, 34.959202404809616, 34.982971943887776, 35.006741482965936, 35.03051102204409, 35.05428056112224, 35.0780501002004, 35.10181963927856, 35.12558917835671, 35.14935871743487, 35.173128256513024, 35.196897795591184, 35.22066733466934, 35.244436873747496, 35.26820641282565, 35.29197595190381, 35.31574549098197, 35.33951503006012, 35.36328456913828, 35.38705410821643, 35.41082364729459, 35.434593186372744, 35.458362725450904, 35.482132264529056, 35.505901803607216, 35.529671342685376, 35.55344088176353, 35.57721042084168, 35.60097995991984, 35.624749498998, 35.64851903807615, 35.67228857715431, 35.696058116232464, 35.719827655310624, 35.74359719438878, 35.767366733466936, 35.79113627254509, 35.81490581162325, 35.83867535070141, 35.86244488977956, 35.88621442885771, 35.90998396793587, 35.93375350701403, 35.957523046092184, 35.981292585170344, 36.0050621242485, 36.028831663326656, 36.05260120240481, 36.07637074148297, 36.10014028056112, 36.12390981963928, 36.14767935871743, 36.17144889779559, 36.195218436873745, 36.218987975951904, 36.242757515030064, 36.26652705410822, 36.29029659318637, 36.31406613226453, 36.33783567134269, 36.36160521042084, 36.385374749499, 36.40914428857715, 36.43291382765531, 36.456683366733465, 36.480452905811624, 36.50422244488978, 36.52799198396794, 36.551761523046096, 36.57553106212425, 36.5993006012024, 36.62307014028056, 36.64683967935872, 36.67060921843687, 36.69437875751503, 36.718148296593185, 36.741917835671345, 36.765687374749504, 36.78945691382766, 36.81322645290581, 36.83699599198397, 36.86076553106213, 36.88453507014028, 36.90830460921844, 36.93207414829659, 36.95584368737475, 36.979613226452905, 37.003382765531065, 37.02715230460922, 37.05092184368738, 37.074691382765536, 37.09846092184369, 37.12223046092184, 37.146])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff']);
+    
+
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.x = d3.scale.linear()
+              .domain([25.285, 37.146])
+              .range([0, 450 - 50]);
+
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.legend = L.control({position: 'topright'});
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.legend.addTo(map_180facc9e347a723cdfc663c8e38aefb);
+
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.xAxis = d3.svg.axis()
+        .scale(color_map_9b0bc9b077573ecb63ede60f9cea7161.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([25.285, 27.261833333333335, 29.238666666666667, 31.2155, 33.19233333333334, 35.16916666666667, 37.146]);
+
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.g = color_map_9b0bc9b077573ecb63ede60f9cea7161.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.g.selectAll("rect")
+        .data(color_map_9b0bc9b077573ecb63ede60f9cea7161.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_9b0bc9b077573ecb63ede60f9cea7161.x(color_map_9b0bc9b077573ecb63ede60f9cea7161.color.domain()[i - 1]) : color_map_9b0bc9b077573ecb63ede60f9cea7161.x.range()[0],
+            x1: i < color_map_9b0bc9b077573ecb63ede60f9cea7161.color.domain().length ? color_map_9b0bc9b077573ecb63ede60f9cea7161.x(color_map_9b0bc9b077573ecb63ede60f9cea7161.color.domain()[i]) : color_map_9b0bc9b077573ecb63ede60f9cea7161.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_9b0bc9b077573ecb63ede60f9cea7161.g.call(color_map_9b0bc9b077573ecb63ede60f9cea7161.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Mean Dry-Season LST (\u00b0C)");
+    
+            choropleth_9245ce85df31e64395c3ce2f67c0a5ca.addTo(map_180facc9e347a723cdfc663c8e38aefb);
+        
+    
+            var heat_map_672213a7cb0a6c66a039b8c81ab0bc3e = L.heatLayer(
+                [[8.489371, -13.23968, 37.37], [8.493073, -13.232896, 37.31], [8.490395, -13.233356, 37.96], [8.490928, -13.231655, 37.93], [8.481443, -13.236439, 37.89], [8.49157, -13.236569, 37.7], [8.490815, -13.236392, 37.94], [8.488987, -13.236849, 38.12], [8.483018, -13.239026, 37.01], [8.482515, -13.238952, 38.21], [8.486993, -13.233909, 37.66], [8.493426, -13.238281, 37.57], [8.482207, -13.239936, 37.37], [8.487398, -13.241187, 38.21], [8.489725, -13.230501, 39.52], [8.490494, -13.224526, 38.47], [8.490359, -13.233757, 39.22], [8.487192, -13.234115, 37.8], [8.491372, -13.236282, 37.68], [8.491616, -13.227257, 37.82], [8.489926, -13.235852, 38.77], [8.484282, -13.233886, 39.11], [8.487608, -13.236382, 39.25], [8.485062, -13.232532, 39.82], [8.477155, -13.240204, 38.63], [8.480567, -13.240765, 38.74], [8.491433, -13.232984, 38.78], [8.486017, -13.234856, 39.92], [8.483847, -13.228425, 38.81], [8.491632, -13.242289, 39.4], [8.488052, -13.236347, 39.77], [8.490866, -13.233466, 39.82], [8.483079, -13.233214, 39.61], [8.48732, -13.238357, 38.74], [8.489551, -13.233293, 38.89], [8.4852, -13.225729, 40.4], [8.490382, -13.228865, 39.67], [8.488027, -13.232983, 39.23], [8.493401, -13.233698, 37.98], [8.485822, -13.224907, 39.66], [8.488156, -13.236273, 39.81], [8.489033, -13.23169, 40.02], [8.482709, -13.230946, 38.96], [8.491763, -13.221307, 38.37], [8.489459, -13.223645, 38.18], [8.488557, -13.225098, 38.44], [8.496735, -13.234438, 38.51], [8.49214, -13.223502, 38.9], [8.497108, -13.225853, 38.04], [8.495522, -13.225687, 37.55], [8.489272, -13.222873, 39.25], [8.486024, -13.229209, 38.78], [8.48369, -13.220379, 38.23], [8.481967, -13.222971, 38.21], [8.491108, -13.22104, 38.52], [8.488509, -13.225138, 38.9], [8.487221, -13.217398, 38.65], [8.483211, -13.230121, 40.66], [8.496676, -13.221975, 39.04], [8.486199, -13.228823, 40.02], [8.491244, -13.233482, 38.55], [8.487582, -13.232705, 38.44], [8.490392, -13.219583, 38.6], [8.49388, -13.231943, 38.36], [8.494263, -13.224804, 38.81], [8.499741, -13.228951, 39.03], [8.491025, -13.225023, 39.81], [8.486578, -13.222884, 39.04], [8.48118, -13.223084, 39.99], [8.478759, -13.221116, 38.79], [8.488968, -13.223234, 40.1], [8.492872, -13.216985, 40.03], [8.484947, -13.226643, 39.3], [8.487653, -13.220975, 40.64], [8.489708, -13.224941, 38.82], [8.495414, -13.231317, 38.22], [8.485476, -13.229116, 40.22], [8.490764, -13.222633, 41.33], [8.49435, -13.221184, 40.16], [8.485445, -13.223415, 39.7], [8.489512, -13.220684, 38.85], [8.491241, -13.22354, 39.48], [8.484082, -13.230512, 39.9], [8.4801, -13.225177, 39.68], [8.480165, -13.192715, 37.82], [8.48047, -13.191733, 37.15], [8.478409, -13.192278, 38.06], [8.478063, -13.194949, 37.29], [8.487836, -13.193752, 36.85], [8.482652, -13.200321, 37.74], [8.483442, -13.187929, 37.51], [8.476927, -13.195517, 37.62], [8.481078, -13.197763, 37.32], [8.477175, -13.197899, 37.15], [8.467325, -13.197411, 37.29], [8.476737, -13.188025, 38.62], [8.476908, -13.199311, 38.39], [8.480765, -13.192159, 36.99], [8.477513, -13.196951, 37.97], [8.483101, -13.199237, 37.63], [8.473663, -13.189302, 39.36], [8.47425, -13.185286, 37.25], [8.478921, -13.189695, 38.12], [8.477966, -13.190813, 38.32], [8.478791, -13.189195, 37.66], [8.476187, -13.19925, 38.8], [8.47725, -13.191626, 38.65], [8.470724, -13.197401, 38.76], [8.476076, -13.183144, 38.94], [8.477746, -13.197595, 37.89], [8.476832, -13.190636, 38.415], [8.47809, -13.200396, 40.35], [8.474751, -13.193991, 38.57], [8.482754, -13.198398, 39.57], [8.4852, -13.193099, 38.55], [8.486779, -13.200711, 38.52], [8.477862, -13.197628, 38.44], [8.475988, -13.194053, 38.76], [8.482362, -13.189428, 39.16], [8.481515, -13.190263, 40.25], [8.48137, -13.198, 39.48], [8.474732, -13.193336, 39.65], [8.491643, -13.196024, 38.95], [8.475263, -13.198494, 38.48], [8.475212, -13.19913, 39.29], [8.465201, -13.171697, 37.73], [8.470541, -13.176115, 37.71], [8.464014, -13.169318, 36.81], [8.468914, -13.170784, 37.25], [8.470095, -13.168722, 37.37], [8.466292, -13.168109, 37.49], [8.469246, -13.163422, 36.92], [8.472131, -13.178532, 36.11], [8.466083, -13.172245, 37.88], [8.464731, -13.168913, 38.5], [8.473417, -13.170816, 37.3], [8.466057, -13.167044, 36.91], [8.46516, -13.164119, 38.49], [8.460192, -13.171186, 37.05], [8.472153, -13.169768, 37.93], [8.467811, -13.171933, 38.18], [8.459875, -13.161119, 37.39], [8.467924, -13.158181, 37.81], [8.465773, -13.174012, 38.89], [8.466363, -13.173518, 38.74], [8.466825, -13.162978, 38.82], [8.461646, -13.160354, 38.49], [8.474327, -13.169613, 39.23], [8.460829, -13.169953, 38.48], [8.468533, -13.169921, 38.66], [8.467457, -13.164439, 37.12], [8.458807, -13.176157, 40.24], [8.463077, -13.17564, 38.52], [8.467154, -13.166909, 39.19], [8.462007, -13.174341, 38.39], [8.465921, -13.173119, 38.6], [8.470002, -13.170446, 39.49], [8.463172, -13.169184, 39.9], [8.454245, -13.172164, 39.03], [8.47142, -13.169644, 39.38], [8.46604, -13.166005, 40.16], [8.464261, -13.162697, 38.7], [8.461676, -13.163665, 38.67], [8.465879, -13.169031, 40.43], [8.4728, -13.171663, 39.61], [8.446336, -13.147684, 35.22], [8.438088, -13.151812, 35.62], [8.44067, -13.137813, 34.71], [8.445905, -13.148085, 36.11], [8.447258, -13.148901, 35.44], [8.441743, -13.145849, 36.09], [8.449499, -13.154712, 35.77], [8.450541, -13.144905, 37.08], [8.450081, -13.141438, 36.09], [8.447538, -13.13761, 36.19], [8.453796, -13.146328, 36.25], [8.451407, -13.141091, 36.52], [8.453837, -13.150131, 36.14], [8.443023, -13.145189, 35.51], [8.453083, -13.146447, 36.5], [8.45166, -13.145215, 36.07], [8.449126, -13.142726, 37.71], [8.453426, -13.143344, 36.48], [8.444175, -13.150877, 35.84], [8.450607, -13.152765, 36.3], [8.450442, -13.145065, 36.25], [8.453583, -13.141467, 37.19], [8.449265, -13.140622, 37.56], [8.443899, -13.137209, 36.58], [8.447274, -13.136498, 37.55], [8.438437, -13.14226, 36.73], [8.447199, -13.151361, 37.87], [8.456552, -13.151474, 36.59], [8.443609, -13.148303, 37.5], [8.443401, -13.14895, 37.3], [8.448048, -13.141421, 37.12], [8.454668, -13.142841, 37.05], [8.445384, -13.14289, 37.96], [8.447625, -13.14479, 36.12], [8.443927, -13.148144, 39.19], [8.451333, -13.148389, 37.01], [8.449723, -13.149477, 37.14], [8.448461, -13.138422, 38.71], [8.4466, -13.138921, 38.44], [8.451126, -13.15187, 38.32], [8.455594, -13.140039, 36.7], [8.442661, -13.138547, 38.1], [8.473724, -13.252899, 36.28], [8.468216, -13.25263, 36.88], [8.468225, -13.255967, 36.41], [8.468564, -13.25525, 37.42], [8.462986, -13.256908, 36.17], [8.466065, -13.25479, 36.23], [8.466655, -13.249952, 35.86], [8.465005, -13.248967, 38.21], [8.471147, -13.260376, 36.68], [8.475705, -13.254467, 37.41], [8.474429, -13.252838, 35.68], [8.476824, -13.254392, 36.04], [8.471789, -13.245532, 36.57], [8.474021, -13.247442, 36.34], [8.46845, -13.243485, 37.42], [8.473658, -13.252919, 37.53], [8.464096, -13.247831, 37.25], [8.475564, -13.252165, 37.56], [8.478425, -13.256666, 38.32], [8.467243, -13.247002, 38.19], [8.481887, -13.247963, 38.42], [8.47715, -13.250906, 37.5], [8.459564, -13.249546, 37.38], [8.466199, -13.24721, 36.84], [8.47456, -13.244713, 38.47], [8.466949, -13.248505, 38.31], [8.470584, -13.256734, 38.03], [8.476237, -13.257189, 37.09], [8.47159, -13.257407, 36.44], [8.466468, -13.250969, 37.36], [8.469631, -13.251385, 38.67], [8.478459, -13.247528, 37.44], [8.473107, -13.253341, 37.44], [8.467075, -13.256665, 37.39], [8.471796, -13.248767, 37.76], [8.480002, -13.25285, 38.37], [8.480701, -13.256519, 37.12], [8.472741, -13.253757, 38.18], [8.474734, -13.252045, 38.49], [8.476766, -13.253957, 37.94], [8.481508, -13.252429, 38.17], [8.473887, -13.252912, 38.36], [8.48435, -13.290272, 35.24], [8.465246, -13.289306, 35.2], [8.470169, -13.282923, 35.78], [8.475938, -13.285343, 35.17], [8.479283, -13.287912, 35.56], [8.481975, -13.286376, 33.92], [8.478287, -13.277423, 35.45], [8.477791, -13.278178, 34.38], [8.47651, -13.291164, 35.43], [8.479485, -13.286381, 35.81], [8.485808, -13.27804, 36.63], [8.48732, -13.284866, 36.13], [8.476353, -13.289973, 35.55], [8.47973, -13.292045, 35.54], [8.484108, -13.288299, 36.0], [8.470667, -13.288791, 36.01], [8.476965, -13.288407, 36.24], [8.474262, -13.294104, 37.01], [8.481179, -13.285924, 36.43], [8.4845, -13.290588, 35.98], [8.470877, -13.277757, 35.14], [8.481941, -13.281094, 36.1], [8.47211, -13.285203, 36.74], [8.480526, -13.289419, 35.22], [8.470594, -13.283418, 35.95], [8.489285, -13.288468, 35.37], [8.482378, -13.283043, 35.989999999999995], [8.478995, -13.286872, 35.989999999999995], [8.476109, -13.282502, 37.31], [8.487729, -13.28614, 36.03], [8.482731, -13.277009, 36.89], [8.475502, -13.285534, 36.81], [8.477929, -13.290469, 37.51], [8.473332, -13.27984, 35.77], [8.481002, -13.285885, 36.1], [8.482901, -13.28405, 36.78], [8.475104, -13.285236, 37.39], [8.479694, -13.287846, 36.81], [8.476235, -13.283478, 36.09], [8.478989, -13.287311, 35.91], [8.482365, -13.290461, 35.81], [8.48014, -13.287362, 38.18], [8.434409, -13.230852, 31.56], [8.440407, -13.226133, 30.49], [8.441703, -13.227151, 31.57], [8.441402, -13.233125, 31.37], [8.438625, -13.231292, 30.93], [8.436878, -13.226661, 30.18], [8.440155, -13.222097, 31.21], [8.443764, -13.229485, 31.3], [8.442075, -13.225519, 32.77], [8.444487, -13.224637, 32.4], [8.444595, -13.22822, 32.49], [8.446624, -13.234956, 32.31], [8.441891, -13.232533, 31.97], [8.435357, -13.232773, 32.27], [8.440345, -13.229371, 31.75], [8.447471, -13.232029, 32.715], [8.447196, -13.227354, 32.31], [8.442967, -13.229406, 32.77], [8.442573, -13.226596, 33.15], [8.44058, -13.229479, 33.35], [8.439149, -13.228085, 32.35], [8.440148, -13.233092, 33.92], [8.443882, -13.227545, 33.85], [8.43916, -13.229264, 32.91], [8.437877, -13.22429, 33.41], [8.439214, -13.234067, 32.43], [8.441264, -13.231333, 32.97], [8.436884, -13.22411, 32.61], [8.440498, -13.226228, 32.73], [8.443069, -13.230057, 33.31], [8.439883, -13.229875, 34.45], [8.44038, -13.233332, 33.28], [8.444844, -13.229192, 32.32], [8.446214, -13.230802, 33.17], [8.447408, -13.229643, 33.32], [8.443465, -13.220871, 33.33], [8.450205, -13.229069, 33.55], [8.439977, -13.229044, 32.7], [8.443886, -13.238112, 34.18], [8.445173, -13.240097, 33.85], [8.445718, -13.232502, 32.715], [8.44243, -13.231478, 33.84], [8.344316, -13.070748, 34.92], [8.337897, -13.069735, 35.07], [8.334486, -13.080626, 35.28], [8.343466, -13.072557, 34.89], [8.336008, -13.066682, 35.03], [8.325806, -13.072456, 35.22], [8.343451, -13.065789, 34.96], [8.334118, -13.061505, 35.03], [8.33225, -13.068687, 36.09], [8.341107, -13.071006, 35.94], [8.344072, -13.076283, 35.6], [8.342294, -13.077077, 35.09], [8.346485, -13.066481, 34.98], [8.338933, -13.080051, 34.1], [8.346434, -13.072774, 34.69], [8.336811, -13.066159, 36.43], [8.337471, -13.068549, 35.13], [8.335088, -13.068884, 35.38], [8.337199, -13.072736, 36.02], [8.338364, -13.069885, 35.29], [8.34299, -13.06545, 35.39], [8.331079, -13.080131, 37.03], [8.330405, -13.071774, 37.08], [8.338899, -13.078573, 36.02], [8.335169, -13.070811, 36.46], [8.335429, -13.068139, 35.73], [8.335529, -13.074675, 35.79], [8.335027, -13.073118, 36.4], [8.334286, -13.074986, 36.95], [8.339181, -13.070428, 36.61], [8.334976, -13.072206, 37.03], [8.333687, -13.069334, 37.31], [8.332504, -13.062784, 37.09], [8.325267, -13.068145, 36.87], [8.338893, -13.077117, 37.87], [8.33876, -13.070987, 36.28], [8.332913, -13.076795, 37.82], [8.33591, -13.067182, 36.11], [8.342947, -13.07608, 38.36], [8.338107, -13.06585, 37.65], [8.339792, -13.072972, 37.42], [8.334843, -13.072508, 36.69], [8.370374, -13.207471, 23.88], [8.391791, -13.214056, 23.83], [8.378332, -13.205485, 23.42], [8.37658, -13.210538, 23.1], [8.380867, -13.207472, 24.62], [8.36871, -13.212038, 24.65], [8.378059, -13.206726, 23.75], [8.375178, -13.20071, 23.95], [8.372753, -13.208891, 24.08], [8.380698, -13.205521, 25.06], [8.376396, -13.215346, 25.27], [8.379766, -13.206454, 26.45], [8.379615, -13.21588, 26.51], [8.377074, -13.21011, 25.42], [8.377959, -13.209736, 24.32], [8.375507, -13.218861, 24.67], [8.375834, -13.207909, 24.94], [8.370639, -13.206817, 25.12], [8.377089, -13.208534, 23.71], [8.380585, -13.206287, 24.61], [8.377587, -13.203375, 25.0], [8.379801, -13.211379, 24.7], [8.386541, -13.210031, 24.93], [8.380068, -13.206297, 25.04], [8.379358, -13.210411, 25.91], [8.373007, -13.203373, 25.55], [8.37498, -13.211628, 25.5], [8.374923, -13.206899, 24.48], [8.37924, -13.204445, 25.09], [8.375483, -13.208771, 25.13], [8.377295, -13.207491, 24.62], [8.380226, -13.202206, 24.38], [8.377556, -13.20411, 25.07], [8.373845, -13.201038, 25.11], [8.373656, -13.211651, 26.4], [8.378675, -13.214591, 24.9], [8.380922, -13.209521, 25.06], [8.379625, -13.213983, 26.26], [8.382194, -13.210207, 23.74], [8.376523, -13.207595, 25.12], [8.3755, -13.21033, 24.75], [7.96029, -11.733071, 34.88], [7.960005, -11.733656, 35.86], [7.965799, -11.734695, 35.24], [7.965565, -11.744367, 36.47], [7.964204, -11.737776, 35.14], [7.972742, -11.741115, 36.25], [7.963186, -11.742339, 35.13], [7.961085, -11.741276, 36.41], [7.970806, -11.733884, 37.24], [7.960248, -11.741859, 36.17], [7.965765, -11.741818, 36.83], [7.973595, -11.736163, 35.75], [7.968834, -11.740288, 38.46], [7.957103, -11.739098, 35.54], [7.967725, -11.745672, 38.37], [7.96549, -11.731991, 37.51], [7.956924, -11.743392, 37.12], [7.958399, -11.735908, 35.9], [7.956943, -11.73945, 36.57], [7.967259, -11.745228, 36.01], [7.964449, -11.736332, 37.43], [7.967179, -11.741266, 37.34], [7.959863, -11.743506, 36.02], [7.962799, -11.738754, 37.4], [7.957812, -11.742985, 37.5], [7.971161, -11.738092, 36.55], [7.969892, -11.74036, 36.84], [7.968882, -11.733127, 36.32], [7.962987, -11.743204, 36.5], [7.96591, -11.729288, 37.25], [7.961178, -11.741412, 37.03], [7.95793, -11.739885, 37.64], [7.964661, -11.741813, 37.42], [7.970518, -11.735097, 36.39], [7.967089, -11.735641, 37.56], [7.957138, -11.735007, 37.98], [7.961869, -11.738852, 37.66], [7.963547, -11.739481, 37.72], [7.962068, -11.742989, 37.58], [7.964544, -11.737077, 37.95], [7.962306, -11.730586, 36.81], [7.969764, -11.733115, 37.59], [7.871018, -11.188356, 34.5], [7.876271, -11.192583, 34.55], [7.870884, -11.187566, 35.22], [7.888704, -11.192485, 35.26], [7.873464, -11.184425, 33.51], [7.883407, -11.200385, 34.23], [7.869047, -11.189498, 34.58], [7.879998, -11.194482, 33.84], [7.874718, -11.180247, 35.0], [7.878477, -11.188943, 35.25], [7.871803, -11.195216, 35.7], [7.876578, -11.189744, 35.96], [7.873783, -11.183357, 35.73], [7.873186, -11.190445, 36.33], [7.870274, -11.185618, 33.98], [7.878538, -11.192791, 36.15], [7.879819, -11.188042, 36.44], [7.879216, -11.190473, 35.82], [7.87556, -11.187102, 34.47], [7.875826, -11.186196, 35.9], [7.875201, -11.183154, 35.27], [7.873529, -11.186184, 35.29], [7.873468, -11.190317, 35.7], [7.880906, -11.186697, 35.56], [7.877844, -11.179896, 37.04], [7.879457, -11.180968, 35.59], [7.869522, -11.184499, 35.3], [7.879988, -11.187344, 36.76], [7.871957, -11.18187, 36.75], [7.873381, -11.188281, 35.78], [7.882308, -11.191077, 36.07], [7.873255, -11.18066, 36.01], [7.877252, -11.195605, 36.87], [7.876337, -11.175825, 35.69], [7.877958, -11.185473, 35.73], [7.875147, -11.187835, 36.26], [7.874888, -11.183854, 34.02], [7.873378, -11.18909, 35.99], [7.878663, -11.183061, 36.48], [7.873987, -11.188885, 35.68], [7.869064, -11.186005, 36.2], [7.877661, -11.188592, 36.55], [8.896222, -12.045211, 35.43], [8.887638, -12.037884, 35.89], [8.886835, -12.048093, 36.4], [8.880239, -12.041644, 36.13], [8.888769, -12.040866, 36.66], [8.88179, -12.039153, 35.89], [8.883806, -12.043618, 36.43], [8.886719, -12.044918, 38.37], [8.883645, -12.056872, 36.01], [8.88973, -12.053404, 36.58], [8.889368, -12.048627, 36.19], [8.886762, -12.044436, 36.93], [8.881262, -12.043673, 36.12], [8.887722, -12.050684, 37.11], [8.887152, -12.043917, 37.17], [8.890906, -12.036863, 36.7], [8.891726, -12.047819, 37.48], [8.891508, -12.042529, 36.51], [8.884436, -12.039397, 36.41], [8.886282, -12.049628, 37.22], [8.88564, -12.036314, 37.43], [8.882681, -12.038866, 36.99], [8.883797, -12.045638, 37.95], [8.881321, -12.052415, 37.38], [8.881279, -12.037778, 37.5], [8.878385, -12.041936, 36.36], [8.878296, -12.044108, 37.89], [8.890787, -12.039429, 37.85], [8.888566, -12.044895, 37.11], [8.890843, -12.04786, 37.45], [8.884711, -12.046412, 36.51], [8.88806, -12.042324, 37.72], [8.886294, -12.049166, 37.97], [8.886922, -12.041161, 35.26], [8.884645, -12.039552, 38.64], [8.888154, -12.041714, 37.74], [8.889442, -12.042015, 37.56], [8.887635, -12.041823, 38.62], [8.881324, -12.041561, 37.95], [8.884845, -12.047171, 38.68], [8.889322, -12.043781, 36.11], [8.883372, -12.042427, 37.91], [8.64181, -10.971598, 34.34], [8.649653, -10.96657, 34.0], [8.637371, -10.967958, 33.78], [8.643445, -10.969863, 35.59], [8.642381, -10.974767, 33.94], [8.642382, -10.971788, 34.01], [8.650139, -10.973108, 33.81], [8.640742, -10.968884, 35.67], [8.646078, -10.961149, 34.83], [8.640205, -10.977256, 34.7], [8.650606, -10.971269, 35.74], [8.64459, -10.975526, 34.41], [8.637642, -10.974342, 35.5], [8.636553, -10.97505, 35.44], [8.637653, -10.96743, 35.5], [8.642615, -10.978223, 34.46], [8.645776, -10.969099, 35.58], [8.641747, -10.973533, 35.97], [8.640066, -10.971043, 34.46], [8.639087, -10.975249, 34.32], [8.648426, -10.973741, 35.34], [8.642123, -10.969106, 35.33], [8.642976, -10.980717, 36.67], [8.641676, -10.975116, 36.04], [8.648203, -10.973391, 35.435], [8.641245, -10.978421, 36.38], [8.649583, -10.971265, 35.43], [8.643715, -10.976356, 35.09], [8.648287, -10.970026, 36.49], [8.645602, -10.965664, 34.45], [8.643122, -10.972014, 34.57], [8.641505, -10.973688, 35.9], [8.643696, -10.963202, 34.52], [8.637888, -10.972598, 35.84], [8.652283, -10.97412, 34.86], [8.648136, -10.971227, 36.79], [8.651172, -10.974684, 35.61], [8.645716, -10.966504, 35.95], [8.644053, -10.967185, 36.36], [8.640227, -10.966967, 36.06], [8.636166, -10.967952, 36.15], [8.765593, -12.778524, 34.42], [8.763792, -12.78855, 34.26], [8.764642, -12.796966, 34.21], [8.772415, -12.785312, 34.58], [8.771565, -12.787211, 33.78], [8.757025, -12.78858, 35.03], [8.777696, -12.784734, 33.91], [8.765478, -12.787174, 35.56], [8.760563, -12.790058, 34.67], [8.767727, -12.791344, 35.93], [8.764403, -12.78556, 35.8], [8.76992, -12.774956, 33.99], [8.762208, -12.792662, 35.26], [8.768166, -12.785244, 34.97], [8.77447, -12.788648, 34.99], [8.775449, -12.784173, 35.12], [8.767357, -12.787984, 35.91], [8.762515, -12.792437, 35.63], [8.762439, -12.791471, 34.64], [8.766403, -12.7862, 34.92], [8.771546, -12.778765, 35.74], [8.761968, -12.792706, 35.33], [8.768535, -12.784911, 35.63], [8.772474, -12.783534, 34.0], [8.769522, -12.785772, 36.1], [8.771586, -12.789143, 35.73], [8.778603, -12.786083, 35.99], [8.774874, -12.791295, 35.97], [8.769209, -12.788518, 36.52], [8.768883, -12.785227, 34.93], [8.766324, -12.776413, 35.55], [8.763477, -12.782398, 36.3], [8.767554, -12.779739, 36.52], [8.762877, -12.786643, 36.33], [8.757866, -12.793052, 36.86], [8.76546, -12.788236, 36.49], [8.763633, -12.785179, 36.87], [8.756786, -12.783178, 36.93], [8.760233, -12.789059, 38.08], [8.76439, -12.788245, 35.72], [8.764421, -12.792454, 37.53], [8.768826, -12.78709, 36.69], [7.645401, -10.891641, 25.4], [7.651294, -10.900389, 24.8], [7.648883, -10.898874, 24.03], [7.644087, -10.901433, 24.86], [7.651147, -10.904276, 24.31], [7.64821, -10.897058, 23.93], [7.648778, -10.902179, 24.75], [7.650851, -10.893559, 24.94], [7.643694, -10.901509, 25.53], [7.646866, -10.899437, 25.21], [7.644911, -10.906334, 25.57], [7.655885, -10.902709, 25.14], [7.64684, -10.91261, 25.255], [7.650307, -10.905489, 24.94], [7.643877, -10.900779, 25.24], [7.650082, -10.897176, 25.69], [7.64381, -10.899159, 25.9], [7.648625, -10.903284, 24.5], [7.649198, -10.906, 25.34], [7.6532, -10.894714, 24.89], [7.651072, -10.902129, 25.71], [7.6468, -10.89573, 24.88], [7.649809, -10.901573, 25.99], [7.646943, -10.905552, 25.41], [7.650749, -10.896332, 25.64], [7.646629, -10.905594, 25.18], [7.65631, -10.909413, 26.66], [7.653585, -10.904888, 25.9], [7.647959, -10.903916, 24.93], [7.642075, -10.900579, 26.7], [7.651234, -10.902283, 26.64], [7.650995, -10.897135, 24.89], [7.649819, -10.900969, 24.97], [7.653243, -10.89934, 25.31], [7.643292, -10.902918, 26.01], [7.643755, -10.908341, 24.78], [7.643689, -10.900748, 25.23], [7.647493, -10.900192, 25.34], [7.639769, -10.903905, 25.57], [7.651708, -10.903728, 25.46], [7.639199, -10.895588, 25.27], [9.745739, -12.108138, 27.97], [9.7491, -12.103743, 28.09], [9.755414, -12.106635, 27.14], [9.755053, -12.108674, 27.35], [9.750268, -12.112668, 28.09], [9.748312, -12.101965, 27.24], [9.747916, -12.10635, 27.32], [9.757863, -12.101143, 27.43], [9.749961, -12.10402, 28.14], [9.753099, -12.097265, 27.04], [9.744538, -12.112148, 26.64], [9.752179, -12.098157, 28.23], [9.745169, -12.108575, 27.17], [9.7516, -12.106654, 27.09], [9.753059, -12.103876, 27.39], [9.752435, -12.103348, 27.89], [9.740191, -12.105186, 27.17], [9.754214, -12.105802, 28.27], [9.743469, -12.108792, 27.81], [9.742983, -12.105907, 28.97], [9.749745, -12.106219, 28.09], [9.748735, -12.111697, 28.47], [9.74466, -12.104645, 28.89], [9.751219, -12.116943, 28.42], [9.747495, -12.104642, 28.45], [9.744265, -12.102964, 27.79], [9.740282, -12.105172, 28.54], [9.752326, -12.100795, 26.65], [9.748116, -12.106392, 27.07], [9.746464, -12.104487, 28.91], [9.745335, -12.094976, 28.51], [9.747041, -12.09744, 28.14], [9.743839, -12.110146, 28.29], [9.745938, -12.107427, 27.91], [9.747143, -12.107087, 28.4], [9.74195, -12.107287, 28.2], [9.745173, -12.108505, 28.49], [9.74541, -12.10105, 28.09], [9.742504, -12.112019, 28.13], [9.749924, -12.10423, 27.87], [9.744523, -12.112642, 28.45], [9.751403, -12.107197, 28.17], [7.527049, -12.504374, 26.75], [7.53787, -12.499021, 27.36], [7.533258, -12.500199, 27.395], [7.526093, -12.505879, 26.75], [7.533876, -12.49681, 27.61], [7.524454, -12.505087, 27.09], [7.53422, -12.494998, 27.06], [7.530787, -12.505481, 28.68], [7.531745, -12.502171, 28.3], [7.525483, -12.500777, 27.91], [7.523179, -12.504679, 27.14], [7.523321, -12.504685, 26.49], [7.532264, -12.50188, 28.14], [7.531403, -12.503833, 26.51], [7.527497, -12.505221, 27.06], [7.527225, -12.502982, 26.84], [7.533271, -12.499704, 27.11], [7.528405, -12.501727, 27.99], [7.530743, -12.501703, 27.44], [7.524874, -12.503087, 26.89], [7.525121, -12.506065, 26.54], [7.527334, -12.502265, 26.96], [7.525721, -12.491474, 26.9], [7.526378, -12.508837, 28.35], [7.532473, -12.49964, 27.31], [7.530281, -12.504071, 27.81], [7.521526, -12.501842, 27.65], [7.534452, -12.496537, 27.19], [7.526839, -12.497061, 26.51], [7.53071, -12.500656, 27.9], [7.526842, -12.502155, 27.88], [7.53414, -12.500604, 28.02], [7.541001, -12.501471, 27.14], [7.52622, -12.506337, 28.0], [7.517258, -12.503173, 28.56], [7.525726, -12.504613, 27.16], [7.52413, -12.507597, 27.43], [7.522341, -12.505462, 28.49], [7.524495, -12.502888, 27.46], [7.526061, -12.50324, 28.14], [7.532402, -12.509036, 27.96]],
+                {
+  "minOpacity": 0.35,
+  "maxZoom": 18,
+  "radius": 16,
+  "blur": 14,
+}
+            );
+        
+    
+            heat_map_672213a7cb0a6c66a039b8c81ab0bc3e.addTo(map_180facc9e347a723cdfc663c8e38aefb);
+        
+    
+            var feature_group_d3bdbca49b20572e5ac0847587ed243e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_1037523b1e1d45ac7c6f7be10c38e7b6 = L.circleMarker(
+                [8.479, -13.286],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.728307692307691, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_1a75b0401801d181a4d4f8a02a1f0e50 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1de406dce2a029f5bdd1f3c2baab08fa = $(`<div id="html_1de406dce2a029f5bdd1f3c2baab08fa" style="width: 100.0%; height: 100.0%;"><b>Aberdeen & Lumley</b> (Western Area Urban)<br>Zone Type: Coastal Commercial<br>Dry LST: <b>36.03 °C</b><br>UHI Intensity: +9.65 °C<br>Mean NDVI: 0.196<br>Pop Density: 15,497 /km²<br>Heat-Risk Score: <b>76.2/100</b></div>`)[0];
+                popup_1a75b0401801d181a4d4f8a02a1f0e50.setContent(html_1de406dce2a029f5bdd1f3c2baab08fa);
+            
+        
+
+        circle_marker_1037523b1e1d45ac7c6f7be10c38e7b6.bindPopup(popup_1a75b0401801d181a4d4f8a02a1f0e50)
+        ;
+
+        
+    
+    
+            circle_marker_1037523b1e1d45ac7c6f7be10c38e7b6.bindTooltip(
+                `<div>
+                     Aberdeen & Lumley: 36.0°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66787e72457825969fda7e190ba86f6b = L.circleMarker(
+                [7.964, -11.739],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.919384615384615, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_a4735af09f861eb452e8f3e4dc33c305 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_678393cc72fdb7ba7f6a45d2b8ac8f4f = $(`<div id="html_678393cc72fdb7ba7f6a45d2b8ac8f4f" style="width: 100.0%; height: 100.0%;"><b>Bo City Center</b> (Bo)<br>Zone Type: Secondary Urban Core<br>Dry LST: <b>36.79 °C</b><br>UHI Intensity: +10.41 °C<br>Mean NDVI: 0.159<br>Pop Density: 11,834 /km²<br>Heat-Risk Score: <b>77.5/100</b></div>`)[0];
+                popup_a4735af09f861eb452e8f3e4dc33c305.setContent(html_678393cc72fdb7ba7f6a45d2b8ac8f4f);
+            
+        
+
+        circle_marker_66787e72457825969fda7e190ba86f6b.bindPopup(popup_a4735af09f861eb452e8f3e4dc33c305)
+        ;
+
+        
+    
+    
+            circle_marker_66787e72457825969fda7e190ba86f6b.bindTooltip(
+                `<div>
+                     Bo City Center: 36.8°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_890739846aa6602a978795c85f5fa7bd = L.circleMarker(
+                [7.528, -12.502],
+                {"bubblingMouseEvents": true, "color": "#2b83ba", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2b83ba", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_126b3c1831e86c5c2d915116e79a5532 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_db32f489e6f2920ddf095f7701885358 = $(`<div id="html_db32f489e6f2920ddf095f7701885358" style="width: 100.0%; height: 100.0%;"><b>Bonthe Rural Coast</b> (Bonthe)<br>Zone Type: Rural Coastal Baseline<br>Dry LST: <b>27.46 °C</b><br>UHI Intensity: +1.08 °C<br>Mean NDVI: 0.626<br>Pop Density: 225 /km²<br>Heat-Risk Score: <b>27.0/100</b></div>`)[0];
+                popup_126b3c1831e86c5c2d915116e79a5532.setContent(html_db32f489e6f2920ddf095f7701885358);
+            
+        
+
+        circle_marker_890739846aa6602a978795c85f5fa7bd.bindPopup(popup_126b3c1831e86c5c2d915116e79a5532)
+        ;
+
+        
+    
+    
+            circle_marker_890739846aa6602a978795c85f5fa7bd.bindTooltip(
+                `<div>
+                     Bonthe Rural Coast: 27.5°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0aa0ca7319a966a9c0291b92039dc0c6 = L.circleMarker(
+                [8.472, -13.252],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.670923076923078, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_394d1393ec6a4ce888f6b8472e794513 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_a0c65e3bf5371c75159d9149f6588ed1 = $(`<div id="html_a0c65e3bf5371c75159d9149f6588ed1" style="width: 100.0%; height: 100.0%;"><b>Brookfields & Congo Cross</b> (Western Area Urban)<br>Zone Type: Commercial-Residential<br>Dry LST: <b>37.37 °C</b><br>UHI Intensity: +10.99 °C<br>Mean NDVI: 0.149<br>Pop Density: 24,059 /km²<br>Heat-Risk Score: <b>82.4/100</b></div>`)[0];
+                popup_394d1393ec6a4ce888f6b8472e794513.setContent(html_a0c65e3bf5371c75159d9149f6588ed1);
+            
+        
+
+        circle_marker_0aa0ca7319a966a9c0291b92039dc0c6.bindPopup(popup_394d1393ec6a4ce888f6b8472e794513)
+        ;
+
+        
+    
+    
+            circle_marker_0aa0ca7319a966a9c0291b92039dc0c6.bindTooltip(
+                `<div>
+                     Brookfields & Congo Cross: 37.4°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ab22848cd792c079bbe0cce97a5cf8f = L.circleMarker(
+                [8.448, -13.145],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.102615384615385, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_b147b9d9f250594a7b24947d2699a6ee = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_855bca8c918dfa27f598ac1e2e58a3a6 = $(`<div id="html_855bca8c918dfa27f598ac1e2e58a3a6" style="width: 100.0%; height: 100.0%;"><b>Calaba Town & Allen Town</b> (Western Area Urban)<br>Zone Type: Peri-Urban Expansion<br>Dry LST: <b>36.78 °C</b><br>UHI Intensity: +10.39 °C<br>Mean NDVI: 0.179<br>Pop Density: 17,115 /km²<br>Heat-Risk Score: <b>78.7/100</b></div>`)[0];
+                popup_b147b9d9f250594a7b24947d2699a6ee.setContent(html_855bca8c918dfa27f598ac1e2e58a3a6);
+            
+        
+
+        circle_marker_7ab22848cd792c079bbe0cce97a5cf8f.bindPopup(popup_b147b9d9f250594a7b24947d2699a6ee)
+        ;
+
+        
+    
+    
+            circle_marker_7ab22848cd792c079bbe0cce97a5cf8f.bindTooltip(
+                `<div>
+                     Calaba Town & Allen Town: 36.8°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7fa4cabe81b505b9e6717cfa49b919cd = L.circleMarker(
+                [8.479, -13.194],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.409230769230769, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_cf8580d26ba7d13af28ce063061d1786 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_61eb5e62d08b0be24ae3459b5838153a = $(`<div id="html_61eb5e62d08b0be24ae3459b5838153a" style="width: 100.0%; height: 100.0%;"><b>Cline Town & Kissy</b> (Western Area Urban)<br>Zone Type: Industrial-Residential<br>Dry LST: <b>38.33 °C</b><br>UHI Intensity: +11.94 °C<br>Mean NDVI: 0.082<br>Pop Density: 28,947 /km²<br>Heat-Risk Score: <b>87.2/100</b></div>`)[0];
+                popup_cf8580d26ba7d13af28ce063061d1786.setContent(html_61eb5e62d08b0be24ae3459b5838153a);
+            
+        
+
+        circle_marker_7fa4cabe81b505b9e6717cfa49b919cd.bindPopup(popup_cf8580d26ba7d13af28ce063061d1786)
+        ;
+
+        
+    
+    
+            circle_marker_7fa4cabe81b505b9e6717cfa49b919cd.bindTooltip(
+                `<div>
+                     Cline Town & Kissy: 38.3°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2724b6ab1994d096c02e99c02033a827 = L.circleMarker(
+                [7.648, -10.901],
+                {"bubblingMouseEvents": true, "color": "#2b83ba", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2b83ba", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_a38c5563eea614221dd83dd68fe9a805 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_a6e27afd62d49739f6324cf659204fdb = $(`<div id="html_a6e27afd62d49739f6324cf659204fdb" style="width: 100.0%; height: 100.0%;"><b>Gola Forest Buffer</b> (Kailahun)<br>Zone Type: Vegetated Rural Baseline<br>Dry LST: <b>25.29 °C</b><br>UHI Intensity: +-1.10 °C<br>Mean NDVI: 0.773<br>Pop Density: 66 /km²<br>Heat-Risk Score: <b>16.7/100</b></div>`)[0];
+                popup_a38c5563eea614221dd83dd68fe9a805.setContent(html_a6e27afd62d49739f6324cf659204fdb);
+            
+        
+
+        circle_marker_2724b6ab1994d096c02e99c02033a827.bindPopup(popup_a38c5563eea614221dd83dd68fe9a805)
+        ;
+
+        
+    
+    
+            circle_marker_2724b6ab1994d096c02e99c02033a827.bindTooltip(
+                `<div>
+                     Gola Forest Buffer: 25.3°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0cf5f100d18bbec421fece011b58a8f2 = L.circleMarker(
+                [8.442, -13.23],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.365076923076924, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_4549c4288299bd9aad096eeb15ab8898 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_4a0a543ed6e12a63af1afa519f784460 = $(`<div id="html_4a0a543ed6e12a63af1afa519f784460" style="width: 100.0%; height: 100.0%;"><b>Hill Station & Regent</b> (Western Area Urban)<br>Zone Type: Hillside Deforested<br>Dry LST: <b>32.62 °C</b><br>UHI Intensity: +6.24 °C<br>Mean NDVI: 0.376<br>Pop Density: 7,808 /km²<br>Heat-Risk Score: <b>60.9/100</b></div>`)[0];
+                popup_4549c4288299bd9aad096eeb15ab8898.setContent(html_4a0a543ed6e12a63af1afa519f784460);
+            
+        
+
+        circle_marker_0cf5f100d18bbec421fece011b58a8f2.bindPopup(popup_4549c4288299bd9aad096eeb15ab8898)
+        ;
+
+        
+    
+    
+            circle_marker_0cf5f100d18bbec421fece011b58a8f2.bindTooltip(
+                `<div>
+                     Hill Station & Regent: 32.6°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c822014f263c801cf7b1a2b1ac5eb0aa = L.circleMarker(
+                [7.876, -11.187],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.30476923076923, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_82669023b3e2b3be203377f7fdf4f072 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_fb209d6cef889526e981291ccd1a8538 = $(`<div id="html_fb209d6cef889526e981291ccd1a8538" style="width: 100.0%; height: 100.0%;"><b>Kenema Urban Core</b> (Kenema)<br>Zone Type: Secondary Urban Core<br>Dry LST: <b>35.55 °C</b><br>UHI Intensity: +9.17 °C<br>Mean NDVI: 0.190<br>Pop Density: 10,300 /km²<br>Heat-Risk Score: <b>73.5/100</b></div>`)[0];
+                popup_82669023b3e2b3be203377f7fdf4f072.setContent(html_fb209d6cef889526e981291ccd1a8538);
+            
+        
+
+        circle_marker_c822014f263c801cf7b1a2b1ac5eb0aa.bindPopup(popup_82669023b3e2b3be203377f7fdf4f072)
+        ;
+
+        
+    
+    
+            circle_marker_c822014f263c801cf7b1a2b1ac5eb0aa.bindTooltip(
+                `<div>
+                     Kenema Urban Core: 35.5°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73a7f164168ffcb91d897c14b7ff1841 = L.circleMarker(
+                [8.644, -10.972],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.346, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_4d770fa457ff2ad67c2c91503561dc7d = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1c634ed1b65f40db23e611c79c7019e2 = $(`<div id="html_1c634ed1b65f40db23e611c79c7019e2" style="width: 100.0%; height: 100.0%;"><b>Koidu Mining Urban</b> (Kono)<br>Zone Type: Mining-Urban Hub<br>Dry LST: <b>35.25 °C</b><br>UHI Intensity: +8.88 °C<br>Mean NDVI: 0.141<br>Pop Density: 9,005 /km²<br>Heat-Risk Score: <b>73.7/100</b></div>`)[0];
+                popup_4d770fa457ff2ad67c2c91503561dc7d.setContent(html_1c634ed1b65f40db23e611c79c7019e2);
+            
+        
+
+        circle_marker_73a7f164168ffcb91d897c14b7ff1841.bindPopup(popup_4d770fa457ff2ad67c2c91503561dc7d)
+        ;
+
+        
+    
+    
+            circle_marker_73a7f164168ffcb91d897c14b7ff1841.bindTooltip(
+                `<div>
+                     Koidu Mining Urban: 35.3°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7604dbc01a31adb218d04961a4ac9481 = L.circleMarker(
+                [8.488, -13.234],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.733846153846153, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_89cd7521243327009276b8631b11cf08 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_04192d439d63cbecd601ca7c2de7bcfb = $(`<div id="html_04192d439d63cbecd601ca7c2de7bcfb" style="width: 100.0%; height: 100.0%;"><b>Kroo Bay & CBD</b> (Western Area Urban)<br>Zone Type: Informal Coastal Core<br>Dry LST: <b>38.66 °C</b><br>UHI Intensity: +12.28 °C<br>Mean NDVI: 0.062<br>Pop Density: 34,576 /km²<br>Heat-Risk Score: <b>89.3/100</b></div>`)[0];
+                popup_89cd7521243327009276b8631b11cf08.setContent(html_04192d439d63cbecd601ca7c2de7bcfb);
+            
+        
+
+        circle_marker_7604dbc01a31adb218d04961a4ac9481.bindPopup(popup_89cd7521243327009276b8631b11cf08)
+        ;
+
+        
+    
+    
+            circle_marker_7604dbc01a31adb218d04961a4ac9481.bindTooltip(
+                `<div>
+                     Kroo Bay & CBD: 38.7°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c74758f1a5b60b6652364c5d16e73c53 = L.circleMarker(
+                [8.886, -12.044],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.978307692307691, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_45eb89c9f2738bdcbdc27e6c67463ae5 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_2fae0ffccc060582925bac1feba5d0b6 = $(`<div id="html_2fae0ffccc060582925bac1feba5d0b6" style="width: 100.0%; height: 100.0%;"><b>Makeni Urban Core</b> (Bombali)<br>Zone Type: Secondary Urban Core<br>Dry LST: <b>37.05 °C</b><br>UHI Intensity: +10.67 °C<br>Mean NDVI: 0.131<br>Pop Density: 9,715 /km²<br>Heat-Risk Score: <b>77.9/100</b></div>`)[0];
+                popup_45eb89c9f2738bdcbdc27e6c67463ae5.setContent(html_2fae0ffccc060582925bac1feba5d0b6);
+            
+        
+
+        circle_marker_c74758f1a5b60b6652364c5d16e73c53.bindPopup(popup_45eb89c9f2738bdcbdc27e6c67463ae5)
+        ;
+
+        
+    
+    
+            circle_marker_c74758f1a5b60b6652364c5d16e73c53.bindTooltip(
+                `<div>
+                     Makeni Urban Core: 37.1°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43646e9fb94ca4b05e63e105ccca060b = L.circleMarker(
+                [9.748, -12.106],
+                {"bubblingMouseEvents": true, "color": "#2b83ba", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2b83ba", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_b7cadde78f6f00e0afd43c7bd9b5e34f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3d6c695f4658580c7941b5d2c541cb91 = $(`<div id="html_3d6c695f4658580c7941b5d2c541cb91" style="width: 100.0%; height: 100.0%;"><b>Outamba-Kilimi Savanna</b> (Karene)<br>Zone Type: Rural Savanna Baseline<br>Dry LST: <b>27.91 °C</b><br>UHI Intensity: +1.53 °C<br>Mean NDVI: 0.588<br>Pop Density: 46 /km²<br>Heat-Risk Score: <b>20.7/100</b></div>`)[0];
+                popup_b7cadde78f6f00e0afd43c7bd9b5e34f.setContent(html_3d6c695f4658580c7941b5d2c541cb91);
+            
+        
+
+        circle_marker_43646e9fb94ca4b05e63e105ccca060b.bindPopup(popup_b7cadde78f6f00e0afd43c7bd9b5e34f)
+        ;
+
+        
+    
+    
+            circle_marker_43646e9fb94ca4b05e63e105ccca060b.bindTooltip(
+                `<div>
+                     Outamba-Kilimi Savanna: 27.9°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_756a876d6af733b8583878f51cc9fe7d = L.circleMarker(
+                [8.378, -13.209],
+                {"bubblingMouseEvents": true, "color": "#2b83ba", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2b83ba", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_e546b9d55a4a5c1c597d7559e3d47549 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_744532ea72616f5a1b69597a6dbe6718 = $(`<div id="html_744532ea72616f5a1b69597a6dbe6718" style="width: 100.0%; height: 100.0%;"><b>Peninsula Forest Reserve</b> (Western Area Rural)<br>Zone Type: Vegetated Rural Baseline<br>Dry LST: <b>24.83 °C</b><br>UHI Intensity: +-1.55 °C<br>Mean NDVI: 0.713<br>Pop Density: 184 /km²<br>Heat-Risk Score: <b>20.8/100</b></div>`)[0];
+                popup_e546b9d55a4a5c1c597d7559e3d47549.setContent(html_744532ea72616f5a1b69597a6dbe6718);
+            
+        
+
+        circle_marker_756a876d6af733b8583878f51cc9fe7d.bindPopup(popup_e546b9d55a4a5c1c597d7559e3d47549)
+        ;
+
+        
+    
+    
+            circle_marker_756a876d6af733b8583878f51cc9fe7d.bindTooltip(
+                `<div>
+                     Peninsula Forest Reserve: 24.8°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abf48799eb87421a7ab9d6ebae4eb882 = L.circleMarker(
+                [8.767, -12.787],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.712923076923078, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_3c0657f15196c32669188cee025a3e9f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_cde023bff6ad7ad16a79093fe4fdf86e = $(`<div id="html_cde023bff6ad7ad16a79093fe4fdf86e" style="width: 100.0%; height: 100.0%;"><b>Port Loko Corridor</b> (Port Loko)<br>Zone Type: Peri-Urban Corridor<br>Dry LST: <b>35.56 °C</b><br>UHI Intensity: +9.18 °C<br>Mean NDVI: 0.255<br>Pop Density: 7,014 /km²<br>Heat-Risk Score: <b>69.6/100</b></div>`)[0];
+                popup_3c0657f15196c32669188cee025a3e9f.setContent(html_cde023bff6ad7ad16a79093fe4fdf86e);
+            
+        
+
+        circle_marker_abf48799eb87421a7ab9d6ebae4eb882.bindPopup(popup_3c0657f15196c32669188cee025a3e9f)
+        ;
+
+        
+    
+    
+            circle_marker_abf48799eb87421a7ab9d6ebae4eb882.bindTooltip(
+                `<div>
+                     Port Loko Corridor: 35.6°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_954402772a36fd79897edaf14d4b013f = L.circleMarker(
+                [8.489, -13.225],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.029384615384616, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_b17ce3878b28dee3b58778e103908bd7 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b95c95b714c2d3a7808cec4f11ed3f35 = $(`<div id="html_b95c95b714c2d3a7808cec4f11ed3f35" style="width: 100.0%; height: 100.0%;"><b>Susan's Bay & East End</b> (Western Area Urban)<br>Zone Type: High-Density Core<br>Dry LST: <b>39.12 °C</b><br>UHI Intensity: +12.74 °C<br>Mean NDVI: 0.042<br>Pop Density: 37,877 /km²<br>Heat-Risk Score: <b>91.2/100</b></div>`)[0];
+                popup_b17ce3878b28dee3b58778e103908bd7.setContent(html_b95c95b714c2d3a7808cec4f11ed3f35);
+            
+        
+
+        circle_marker_954402772a36fd79897edaf14d4b013f.bindPopup(popup_b17ce3878b28dee3b58778e103908bd7)
+        ;
+
+        
+    
+    
+            circle_marker_954402772a36fd79897edaf14d4b013f.bindTooltip(
+                `<div>
+                     Susan's Bay & East End: 39.1°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84b11207d157a15901847ffad398436a = L.circleMarker(
+                [8.337, -13.071],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.191538461538462, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_c56caa42c06b54d18368c152476bbde6 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_85baa9ce4ec8856119486971f5700dab = $(`<div id="html_85baa9ce4ec8856119486971f5700dab" style="width: 100.0%; height: 100.0%;"><b>Waterloo Growth Hub</b> (Western Area Rural)<br>Zone Type: Peri-Urban Expansion<br>Dry LST: <b>36.07 °C</b><br>UHI Intensity: +9.69 °C<br>Mean NDVI: 0.249<br>Pop Density: 10,372 /km²<br>Heat-Risk Score: <b>72.7/100</b></div>`)[0];
+                popup_c56caa42c06b54d18368c152476bbde6.setContent(html_85baa9ce4ec8856119486971f5700dab);
+            
+        
+
+        circle_marker_84b11207d157a15901847ffad398436a.bindPopup(popup_c56caa42c06b54d18368c152476bbde6)
+        ;
+
+        
+    
+    
+            circle_marker_84b11207d157a15901847ffad398436a.bindTooltip(
+                `<div>
+                     Waterloo Growth Hub: 36.1°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11da000218f2cf2ae97dc0bbefc0ea5e = L.circleMarker(
+                [8.466, -13.169],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.128307692307693, "stroke": true, "weight": 3}
+            ).addTo(feature_group_d3bdbca49b20572e5ac0847587ed243e);
+        
+    
+        var popup_51acc3e21163bf1af6ae76b139248f97 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e538a1743047410898881117940345e9 = $(`<div id="html_e538a1743047410898881117940345e9" style="width: 100.0%; height: 100.0%;"><b>Wellington Industrial</b> (Western Area Urban)<br>Zone Type: Industrial Corridor<br>Dry LST: <b>38.34 °C</b><br>UHI Intensity: +11.95 °C<br>Mean NDVI: 0.104<br>Pop Density: 22,820 /km²<br>Heat-Risk Score: <b>85.3/100</b></div>`)[0];
+                popup_51acc3e21163bf1af6ae76b139248f97.setContent(html_e538a1743047410898881117940345e9);
+            
+        
+
+        circle_marker_11da000218f2cf2ae97dc0bbefc0ea5e.bindPopup(popup_51acc3e21163bf1af6ae76b139248f97)
+        ;
+
+        
+    
+    
+            circle_marker_11da000218f2cf2ae97dc0bbefc0ea5e.bindTooltip(
+                `<div>
+                     Wellington Industrial: 38.3°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_d3bdbca49b20572e5ac0847587ed243e.addTo(map_180facc9e347a723cdfc663c8e38aefb);
+        
+    
+            var layer_control_995c8577c681fa78cafc16e0f4c564be_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_551e279f84b559afd4ca32636d8ee389,
+                },
+                overlays :  {
+                    "District LST Choropleth" : choropleth_9245ce85df31e64395c3ce2f67c0a5ca,
+                    "Dry-Season Thermal HeatMap" : heat_map_672213a7cb0a6c66a039b8c81ab0bc3e,
+                    "Study Zones \u0026 Heat-Risk Hotspots" : feature_group_d3bdbca49b20572e5ac0847587ed243e,
+                },
+            };
+            let layer_control_995c8577c681fa78cafc16e0f4c564be = L.control.layers(
+                layer_control_995c8577c681fa78cafc16e0f4c564be_layers.base_layers,
+                layer_control_995c8577c681fa78cafc16e0f4c564be_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_180facc9e347a723cdfc663c8e38aefb);
+
+        
+</script>
+</html>

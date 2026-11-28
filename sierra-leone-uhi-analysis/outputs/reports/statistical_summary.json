@@ -1,0 +1,163 @@
+{
+  "descriptive_statistics": {
+    "lst_celsius": {
+      "mean": 31.4898,
+      "median": 31.865,
+      "std": 5.4638,
+      "variance": 29.8532,
+      "min": 17.88,
+      "max": 41.33,
+      "iqr": 7.7725
+    },
+    "uhi_intensity_c": {
+      "mean": 7.9253,
+      "median": 9.676,
+      "std": 4.5907,
+      "variance": 21.0748,
+      "min": -2.92,
+      "max": 14.67,
+      "iqr": 5.358
+    },
+    "ambient_temp_c": {
+      "mean": 27.6694,
+      "median": 27.31,
+      "std": 1.8989,
+      "variance": 3.606,
+      "min": 23.28,
+      "max": 31.17,
+      "iqr": 3.3
+    },
+    "ndvi": {
+      "mean": 0.3717,
+      "median": 0.318,
+      "std": 0.2467,
+      "variance": 0.0608,
+      "min": -0.062,
+      "max": 0.92,
+      "iqr": 0.3357
+    },
+    "ndbi": {
+      "mean": 0.2447,
+      "median": 0.3317,
+      "std": 0.2391,
+      "variance": 0.0572,
+      "min": -0.3442,
+      "max": 0.5975,
+      "iqr": 0.2051
+    },
+    "pop_density_km2": {
+      "mean": 13784.4603,
+      "median": 10562.25,
+      "std": 11515.4131,
+      "variance": 132604739.5703,
+      "min": 39.2,
+      "max": 50404.8,
+      "iqr": 15170.0
+    },
+    "road_density_km_km2": {
+      "mean": 10.5753,
+      "median": 11.07,
+      "std": 6.3089,
+      "variance": 39.8019,
+      "min": 0.1,
+      "max": 23.99,
+      "iqr": 7.6025
+    },
+    "heat_risk_score": {
+      "mean": 57.8411,
+      "median": 65.025,
+      "std": 25.0571,
+      "variance": 627.8582,
+      "min": 3.12,
+      "max": 97.07,
+      "iqr": 29.6575
+    }
+  },
+  "group_comparisons": {
+    "urban_mean_lst_c": 33.746,
+    "urban_std_lst_c": 3.524,
+    "rural_mean_lst_c": 23.55,
+    "rural_std_lst_c": 3.202,
+    "mean_uhi_effect_c": 10.196,
+    "dry_mean_lst_c": 34.407,
+    "wet_mean_lst_c": 28.565,
+    "seasonal_gap_c": 5.842
+  },
+  "correlations_with_lst": {
+    "ndvi": {
+      "pearson_r": -0.9632,
+      "pearson_p": 0.0,
+      "spearman_rho": -0.9548,
+      "spearman_p": 0.0
+    },
+    "ndbi": {
+      "pearson_r": 0.8225,
+      "pearson_p": 0.0,
+      "spearman_rho": 0.7197,
+      "spearman_p": 5.693e-239
+    },
+    "log_pop_density": {
+      "pearson_r": 0.7955,
+      "pearson_p": 0.0,
+      "spearman_rho": 0.7085,
+      "spearman_p": 2.172e-228
+    },
+    "road_density_km_km2": {
+      "pearson_r": 0.7763,
+      "pearson_p": 9.806e-302,
+      "spearman_rho": 0.7149,
+      "spearman_p": 2.309e-234
+    },
+    "building_footprint_pct": {
+      "pearson_r": 0.8036,
+      "pearson_p": 0.0,
+      "spearman_rho": 0.7004,
+      "spearman_p": 4.275e-221
+    },
+    "elevation_m": {
+      "pearson_r": -0.4814,
+      "pearson_p": 1.245e-87,
+      "spearman_rho": -0.3965,
+      "spearman_p": 1.697e-57
+    },
+    "coastal_dist_km": {
+      "pearson_r": -0.2124,
+      "pearson_p": 1.023e-16,
+      "spearman_rho": -0.3501,
+      "spearman_p": 2.282e-44
+    }
+  },
+  "hypothesis_tests": {
+    "h1_urban_vs_rural_welch_t": {
+      "t_statistic": 49.9732,
+      "p_value": 9.416e-212,
+      "cohens_d": 3.029,
+      "significant_at_0_05": true
+    },
+    "h2_dry_vs_wet_welch_t": {
+      "t_statistic": 24.4638,
+      "p_value": 1.959e-111,
+      "significant_at_0_05": true
+    },
+    "h3_zone_differences_anova": {
+      "f_statistic": 192.124,
+      "p_value": 0.0,
+      "significant_at_0_05": true
+    },
+    "h4_low_vs_high_vegetation_t": {
+      "low_veg_mean_c": 36.665,
+      "high_veg_mean_c": 24.507,
+      "cooling_benefit_c": 12.158,
+      "t_statistic": 64.0554,
+      "p_value": 4.572e-274,
+      "significant_at_0_05": true
+    },
+    "h5_freetown_warming_trend_2015_2025": {
+      "freetown_slope_c_per_yr": 0.1594,
+      "freetown_r2": 0.8359,
+      "freetown_p_value": 8.17e-05,
+      "rural_slope_c_per_yr": 0.0784,
+      "rural_p_value": 0.02078
+    }
+  }
+}

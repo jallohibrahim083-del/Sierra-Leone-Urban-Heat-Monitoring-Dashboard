@@ -1,0 +1,122 @@
+{
+  "train_samples": 1196,
+  "test_samples": 300,
+  "best_model": "XGBoost",
+  "model_comparison": [
+    {
+      "model": "XGBoost",
+      "test_mae": 0.505,
+      "test_rmse": 0.6347,
+      "test_r2": 0.9867,
+      "cv_mae_mean": 0.5423,
+      "cv_mae_std": 0.0153,
+      "cv_rmse_mean": 0.674,
+      "cv_rmse_std": 0.0216,
+      "cv_r2_mean": 0.9846,
+      "cv_r2_std": 0.0013
+    },
+    {
+      "model": "Random Forest",
+      "test_mae": 0.4936,
+      "test_rmse": 0.6354,
+      "test_r2": 0.9866,
+      "cv_mae_mean": 0.5448,
+      "cv_mae_std": 0.0086,
+      "cv_rmse_mean": 0.6899,
+      "cv_rmse_std": 0.0154,
+      "cv_r2_mean": 0.9839,
+      "cv_r2_std": 0.0012
+    },
+    {
+      "model": "Linear Regression",
+      "test_mae": 0.499,
+      "test_rmse": 0.6361,
+      "test_r2": 0.9866,
+      "cv_mae_mean": 0.5119,
+      "cv_mae_std": 0.0192,
+      "cv_rmse_mean": 0.6416,
+      "cv_rmse_std": 0.0203,
+      "cv_r2_mean": 0.9861,
+      "cv_r2_std": 0.0011
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "season_Wet",
+      "importance": 0.6736999750137329
+    },
+    {
+      "feature": "ndvi",
+      "importance": 0.20110000669956207
+    },
+    {
+      "feature": "rel_humidity_pct",
+      "importance": 0.05490000173449516
+    },
+    {
+      "feature": "road_density_km_km2",
+      "importance": 0.02539999969303608
+    },
+    {
+      "feature": "ambient_temp_c",
+      "importance": 0.017400000244379044
+    },
+    {
+      "feature": "ndbi",
+      "importance": 0.008899999782443047
+    },
+    {
+      "feature": "log_pop_density",
+      "importance": 0.00570000009611249
+    },
+    {
+      "feature": "building_footprint_pct",
+      "importance": 0.004100000020116568
+    },
+    {
+      "feature": "elevation_m",
+      "importance": 0.0035000001080334187
+    },
+    {
+      "feature": "coastal_dist_km",
+      "importance": 0.0024999999441206455
+    },
+    {
+      "feature": "year",
+      "importance": 0.002099999925121665
+    },
+    {
+      "feature": "albedo",
+      "importance": 0.0005000000237487257
+    },
+    {
+      "feature": "is_urban",
+      "importance": 0.0
+    }
+  ],
+  "hotspot_classification": {
+    "threshold_lst_c": 36.08,
+    "regression_threshold_accuracy": 0.9533,
+    "regression_threshold_precision": 0.9054,
+    "regression_threshold_recall": 0.9054,
+    "regression_threshold_f1": 0.9054,
+    "xgb_classifier_accuracy": 0.96,
+    "xgb_classifier_precision": 0.9079,
+    "xgb_classifier_recall": 0.9324,
+    "xgb_classifier_f1": 0.92,
+    "xgb_confusion_matrix": [
+      [
+        219,
+        7
+      ],
+      [
+        5,
+        69
+      ]
+    ]
+  },
+  "residual_stats": {
+    "mean_residual": -0.044,
+    "std_residual": 0.6332
+  }
+}
